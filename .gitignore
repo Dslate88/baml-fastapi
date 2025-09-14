@@ -1,15 +1,11 @@
 # Python
 __pycache__/
 *.py[cod]
+**/*egg-info*/
 
 # Environment
 venv/
 .env
-
-# Editors
-.vscode/
-.idea/
-*.swp
 
 # OS-specific files
 .DS_Store
@@ -20,11 +16,3 @@ build/
 
 # Log files
 *.log
-
-# Coverage and Testing
-htmlcov/
-.coverage
-.pytest_cache/
-
-# Miscellaneous
-*.tmp
