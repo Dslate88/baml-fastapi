@@ -14,3 +14,12 @@ client<llm> OPENAIGPT5 {
     supports_streaming false
   }
 }
+
+client<llm> OPENAIGPT5_NANO {
+  provider openai
+  options {
+    model "gpt-5-nano"
+    api_key env.OPENAI_API_KEY
+    supports_streaming false
+  }
+}
