@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 
 from backend.api.routes import router as api_router
 
-app = FastAPI("backend for neovim prompting for productivity", version="1.0.0")
+app = FastAPI(title="personal productivity tool", version="1.0.0")
 
 load_dotenv()
 

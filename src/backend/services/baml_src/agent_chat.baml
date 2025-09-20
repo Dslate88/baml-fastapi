@@ -14,7 +14,7 @@ function AgentChat(prompt: string) -> SimpleChat | FileDataExtraction {
 // CHAT TOOL
 class SimpleChat {
   tool_name "SimpleChat" @description("Standard user input message without a need for any special handling.")
-  ai_response string @description("Your response to the user's input message.")
+  content string @description("Your response content to the user's input message.")
 }
 
 test TestSimpleChat {
@@ -37,15 +37,15 @@ class FileDataExtraction {
   tool_name "FileDataExtraction" @description("Use this tool to format a collection of files for the specified users goal.")
   goal string
   fileContent FileData[]
-  ai_response string @description("Your response to the user's input message, leveraging the file content to respond to the stated goal.")
+  content string @description("Your response content to the user's input message.")
 }
 
 test TestFileData {
   functions [AgentChat]
   args {
     prompt #"
-  GOAL: explain this code at a high level
-OAL: fill out goal
+GOAL: explain this code at a high level
+
 FILE NAME BEGIN: example/add.py
   FILE CONTENT BEGIN
   def add_numbers(x, y):
