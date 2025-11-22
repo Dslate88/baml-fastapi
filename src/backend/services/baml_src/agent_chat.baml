@@ -1,8 +1,14 @@
 // ##############################################################################
 // Agent
-function AgentChat(prompt: string) -> SimpleChat | FileDataExtraction {
-  client OPENAIGPT4o
+function AgentChat(prompt: string) -> SimpleChat {
+  // client OPENAIGPT4o
+  // client OPENAIGPT5_NANO
+  client OPENAIGPT5
   prompt #"
+    {{ _.role('system') }}
+    - Use Markdown **only where semantically correct** (e.g., `inline code`, ```code fences```, lists, tables).
+    - When using markdown in assistant messages, use backticks to format file, directory, function, and class names. Use \( and \) for inline math, \[ and \] for block math.
+
     Given the user query, determine the primary intent and select the appropriate tool to call.
     {{ ctx.output_format }}
     {{ _.role('user') }}
@@ -20,49 +26,7 @@ class SimpleChat {
 test TestSimpleChat {
   functions [AgentChat]
   args {
-    prompt "hello how are you?"
+    // prompt "hello how are you?"
+    prompt "Write hello world in python."
   }
 }
-
-// ##############################################################################
-// HARPOON TOOL
-class FileData {
-  index int
-  filePath string
-  fileName string
-  fileContent string
-}
-
-class FileDataExtraction {
-  tool_name "FileDataExtraction" @description("Use this tool to format a collection of files for the specified users goal.")
-  goal string
-  fileContent FileData[]
-  content string @description("Your response content to the user's input message.")
-}
-
-test TestFileData {
-  functions [AgentChat]
-  args {
-    prompt #"
-GOAL: explain this code at a high level
-
-FILE NAME BEGIN: example/add.py
-  FILE CONTENT BEGIN
-  def add_numbers(x, y):
-    return x + y
-  FILE CONTENT END
-
-  FILE NAME BEGIN: example/multiply.py
-  FILE CONTENT BEGIN
-  def add_numbers(x, y):
-    return x + y
-
-  def multiply_numbers(x, y):
-      return x * y
-
-  FILE CONTENT END
-  
-      "#
-  }
-}
-// ##############################################################################

@@ -8,9 +8,9 @@ router = APIRouter(prefix="/api/v1/chat")
 class AgentRequest(BaseModel):
     prompt: str
 
-class AgentResponse(BaseModel):
-    content: str
-    tool_name: str
+# class AgentResponse(BaseModel):
+#     content: str
+#     tool_name: str
 
 @router.post("/")
 def process(request: AgentRequest):
